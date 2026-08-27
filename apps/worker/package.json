@@ -1,0 +1,27 @@
+{
+  "name": "@internal-link-auditor/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -b",
+    "start": "node dist/index.js",
+    "crawl": "tsx src/run-crawl.ts",
+    "discover": "tsx src/run-discovery.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@internal-link-auditor/core": "workspace:*",
+    "@internal-link-auditor/db": "workspace:*",
+    "bullmq": "^5.21.2",
+    "cheerio": "^1.0.0",
+    "drizzle-orm": "^0.36.1",
+    "ioredis": "^5.4.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

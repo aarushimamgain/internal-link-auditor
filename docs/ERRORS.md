@@ -1,0 +1,13 @@
+# Errors
+
+Log of bugs that cost more than 20 minutes to fix, per the working agreements
+in CLAUDE.md.
+
+## Format
+
+    ## YYYY-MM-DD — Title
+
+    **Symptom:** ...
+    **Root cause:** ...
+    **Fix:** ...
+    **Time lost:** ...

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1787331344820,
+      "tag": "0000_fuzzy_norman_osborn",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1787848200000,
+      "tag": "0001_add_page_body_text",
+      "breakpoints": true
+    }
+  ]
+}
