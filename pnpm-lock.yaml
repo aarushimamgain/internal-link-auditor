@@ -159,6 +159,9 @@ importers:
       '@internal-link-auditor/db':
         specifier: workspace:*
         version: link:../db
+      drizzle-orm:
+        specifier: ^0.36.1
+        version: 0.36.4(@types/react@18.3.31)(postgres@3.4.9)(react@18.3.1)
       graphology:
         specifier: ^0.25.4
         version: 0.25.4(graphology-types@0.24.8)

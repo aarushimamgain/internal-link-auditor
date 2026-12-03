@@ -1,5 +1,9 @@
-import { DirectedGraph } from 'graphology';
+import graphology, { type DirectedGraph } from 'graphology';
 import { pagerank } from 'graphology-metrics/centrality/index.js';
+
+// graphology 0.25 ships no "exports" map, so Node's ESM loader gets the CJS
+// build, which only offers a default export: named imports fail at runtime.
+const { DirectedGraph: DirectedGraphCtor } = graphology;
 import { and, eq } from 'drizzle-orm';
 import {
   analysisRuns,
@@ -101,7 +105,7 @@ export function buildGraphFromStoredObservations(
     throw new RangeError('boilerplateThreshold must be between 0 and 1.');
   }
 
-  const graph = new DirectedGraph();
+  const graph = new DirectedGraphCtor();
   const pageUrlById = new Map(input.pages.map((page) => [page.id, page.urlRaw]));
   const pageNodes = new Set<string>();
   for (const page of input.pages) {

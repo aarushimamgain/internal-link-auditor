@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  POLICY_IDS,
   prioritise,
   priorityScore,
   runAllPolicies,
@@ -24,6 +23,8 @@ function input(): PrioritiserInput {
         { id: 5, urlRaw: b },
       ],
       links: [
+        // The donor must be eligible: within 2 clicks of the homepage.
+        { sourcePageId: 1, resolvedUrl: donor, domContext: 'main' },
         { sourcePageId: 1, resolvedUrl: a, domContext: 'main' },
         { sourcePageId: 1, resolvedUrl: b, domContext: 'main' },
         { sourcePageId: 4, resolvedUrl: b, domContext: 'main' },
@@ -57,8 +58,8 @@ describe('prioritiser', () => {
   it('implements the CLAUDE priority formula', () =>
     expect(priorityScore(0.1, 0.2, 1, 0.5, 'low')).toBe(0.25));
   it('calculates confidence over all six policy analyses', async () => {
-    const result = await runAllPolicies(7, async (policyId) => ({
-      policyId: policyId as (typeof POLICY_IDS)[number],
+    const result = await runAllPolicies(7, async (_crawlId, policyId) => ({
+      policyId,
       prioritiserInput: input(),
     }));
     expect(result.recommendations[0]?.confidence).toBe(1);

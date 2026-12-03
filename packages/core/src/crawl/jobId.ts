@@ -16,5 +16,6 @@ function djb2(input: string): string {
  * to resume: re-enqueueing the same frontier never creates duplicate jobs.
  */
 export function crawlJobId(crawlId: number, url: string): string {
-  return `${crawlId}:${djb2(url)}`;
+  // "-" not ":": BullMQ rejects custom job IDs containing ":" (its Redis key separator).
+  return `${crawlId}-${djb2(url)}`;
 }

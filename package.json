@@ -6,9 +6,11 @@
   "description": "Final-year research project: crawler + graph-analytics internal link auditor",
   "packageManager": "pnpm@9.12.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.6"
   },
   "scripts": {
+    "dev": "pnpm run build:shared && pnpm --parallel --filter @internal-link-auditor/api --filter @internal-link-auditor/worker --filter @internal-link-auditor/web dev",
+    "build:shared": "pnpm --filter @internal-link-auditor/db --filter @internal-link-auditor/core run build",
     "build": "pnpm -r run build",
     "test": "vitest run",
     "test:watch": "vitest",

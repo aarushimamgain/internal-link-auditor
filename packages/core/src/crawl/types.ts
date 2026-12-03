@@ -13,6 +13,9 @@ export interface CrawlConfig {
   retryAttempts: number;
   /** Host of the crawl's seed URL — the frontier is restricted to this host. */
   seedHost: string;
+  /** The seed URL itself; analysis measures click depth from it. Absent on
+   * crawls recorded before 2026-12-03. */
+  seedUrl?: string;
 }
 
 export const DEFAULT_CRAWL_CONFIG: Omit<CrawlConfig, 'seedHost'> = {
@@ -30,4 +33,12 @@ export interface CrawlJobData {
   /** Absolute URL to fetch for this job. */
   url: string;
   config: CrawlConfig;
+}
+
+/** Analysis jobs (canonicalise -> graph -> flag -> prioritise) run in the
+ * worker, off the API's event loop: PageRank simulations are CPU-bound. */
+export const ANALYSIS_QUEUE_NAME = 'analysis';
+
+export interface AnalysisJobData {
+  crawlId: number;
 }

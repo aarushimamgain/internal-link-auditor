@@ -6,3 +6,4 @@ export * from './canonicalisation/index.js';
 export * from './graph/index.js';
 export * from './scoring/index.js';
 export * from './crawl/index.js';
+export * from './analysis/index.js';

@@ -1,7 +1,7 @@
 import type { Queue } from 'bullmq';
 import type { Redis } from 'ioredis';
 import { eq } from 'drizzle-orm';
-import { 
+import {
   crawls,
   linkObservations,
   pageObservations,

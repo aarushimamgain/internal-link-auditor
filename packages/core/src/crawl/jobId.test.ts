@@ -15,6 +15,10 @@ describe('crawlJobId', () => {
   });
 
   it('embeds the crawlId as a literal prefix', () => {
-    expect(crawlJobId(42, 'https://example.com/a')).toMatch(/^42:/);
+    expect(crawlJobId(42, 'https://example.com/a')).toMatch(/^42-/);
+  });
+
+  it('never contains ":" (BullMQ rejects it in custom job IDs)', () => {
+    expect(crawlJobId(7, 'https://example.com:8080/a?b=c')).not.toContain(':');
   });
 });

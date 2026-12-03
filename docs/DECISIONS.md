@@ -90,3 +90,30 @@ than picking one arbitrarily.
 **Alternatives considered:** First-match-wins (rejected: silently drops
 real Disallow rules whenever a site's robots.txt has more than one block
 for the same agent, which is common).
+
+## 2026-12-03 — Fix targets: depth > 3, bottom PageRank quartile, or unreachable
+
+**Decision:** A page is flagged as a fix target under a policy if it is
+unreachable from the homepage in the link graph, more than 3 clicks deep
+(over-deep), or at/below the 25th-percentile PageRank (authority-starved).
+The homepage is never flagged. Ties at the PageRank cut-off are all flagged.
+**Why:** Depth > 3 matches the common three-click guideline used by
+commercial tools, keeping results comparable. The bottom quartile mirrors
+the prioritiser's existing top-quartile donor rule.
+**Alternatives considered:** depth > 4; deepest 10% (site-relative, harder to
+compare across sites); <= 1 unique inlink; < 50% of mean PageRank.
+
+## 2026-12-03 — Analysis runs on demand in the worker; fixes merged on P5 URLs
+
+**Decision:** Analysis (canonicalise -> graph -> flag -> prioritise, all six
+policies) is started by a button in the UI and runs as a BullMQ `analysis`
+job in the worker, not in the API process. When presenting one fix list,
+recommendations from the six policies are merged per donor -> target after
+mapping each policy's canonical URLs to their P5 form via the stored
+canonical maps; the highest-priority scoring is kept.
+**Why:** PageRank simulations are CPU-bound and would block the API's event
+loop. Without the P5 merge the same fix appears twice (e.g. `/x/index.html`
+under P0/P1 and `/x/` under P2+), which is the canonicalisation effect
+itself, but noise in a fix list.
+**Alternatives considered:** Automatic analysis on crawl completion (harder
+to re-run after scoring changes); merging on raw canonical strings.

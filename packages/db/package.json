@@ -8,8 +8,8 @@
   "scripts": {
     "build": "tsc -b",
     "generate": "drizzle-kit generate",
-    "migrate": "drizzle-kit migrate",
-    "seed": "tsx src/seed.ts",
+    "migrate": "node --env-file=../../.env node_modules/drizzle-kit/bin.cjs migrate",
+    "seed": "node --env-file=../../.env --import tsx src/seed.ts",
     "test": "vitest run"
   },
   "dependencies": {

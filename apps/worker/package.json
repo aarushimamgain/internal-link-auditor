@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "node --env-file=../../.env --import tsx --watch src/index.ts",
     "build": "tsc -b",
-    "start": "node dist/index.js",
-    "crawl": "tsx src/run-crawl.ts",
-    "discover": "tsx src/run-discovery.ts",
+    "start": "node --env-file=../../.env dist/index.js",
+    "crawl": "node --env-file=../../.env --import tsx src/run-crawl.ts",
+    "discover": "node --env-file=../../.env --import tsx src/run-discovery.ts",
     "test": "vitest run"
   },
   "dependencies": {
